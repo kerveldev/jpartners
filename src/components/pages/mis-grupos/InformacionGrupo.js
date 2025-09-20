@@ -202,7 +202,7 @@ export default function InformacionGrupo({ groupId }) {
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
       case 'active':
-        return 'text-green-600 bg-green-50';
+        return 'text-[#b45f17] bg-[#b45f17]/10';
       case 'past':
         return 'text-gray-600 bg-gray-50';
       case 'cancelled':
@@ -302,7 +302,7 @@ export default function InformacionGrupo({ groupId }) {
 
         {/* Header de la página */}
         <div className="mb-6">
-          <h1 className="text-2xl font-semibold text-orange-600 mb-2">
+          <h1 className="text-2xl font-semibold text-[#b45f17] mb-2">
             Información del Grupo
           </h1>
         </div>
@@ -362,17 +362,17 @@ export default function InformacionGrupo({ groupId }) {
                 </div>
                 
                 <div>
-                  <div className="text-2xl font-bold text-green-600">${grupo.total_price || '0'}</div>
+                  <div className="text-2xl font-bold text-[#b45f17]">${grupo.total_price || '0'}</div>
                   <div className="text-sm text-gray-500">Total precio</div>
                 </div>
                 
                 <div>
-                  <div className="text-2xl font-bold text-blue-600">${grupo.total_net || '0'}</div>
+                  <div className="text-2xl font-bold text-[#b45f17]">${grupo.total_net || '0'}</div>
                   <div className="text-sm text-gray-500">Total neto</div>
                 </div>
                 
                 <div>
-                  <div className="text-2xl font-bold text-orange-600">${grupo.commission_total || '0'}</div>
+                  <div className="text-2xl font-bold text-[#b45f17]">${grupo.commission_total || '0'}</div>
                   <div className="text-sm text-gray-500">Comisión total</div>
                 </div>
               </div>
@@ -389,7 +389,7 @@ export default function InformacionGrupo({ groupId }) {
                     disabled={!canAddVisitors() || actionLoading}
                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       canAddVisitors() && !actionLoading
-                        ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                        ? 'bg-[#b45f17] hover:bg-[#8a4912] text-white'
                         : 'bg-gray-300 text-gray-500 cursor-not-allowed'
                     }`}
                     title={!canAddVisitors() ? 'No se pueden añadir visitantes. El grupo debe estar activo.' : 'Añadir visitante al grupo'}
@@ -407,7 +407,7 @@ export default function InformacionGrupo({ groupId }) {
                       placeholder="Buscar visitante..."
                       value={searchTerm}
                       onChange={handleSearch}
-                      className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent pr-10"
+                      className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#b45f17] focus:border-transparent pr-10"
                     />
                     <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
                       <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -449,7 +449,7 @@ export default function InformacionGrupo({ groupId }) {
               disabled={actionLoading}
               className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors ${
                 !actionLoading
-                  ? 'bg-orange-600 hover:bg-orange-700 text-white'
+                  ? 'bg-[#b45f17] hover:bg-[#8a4912] text-white'
                   : 'bg-gray-300 text-gray-500 cursor-not-allowed'
               }`}
               title="Editar datos del grupo"
@@ -466,7 +466,7 @@ export default function InformacionGrupo({ groupId }) {
               disabled={actionLoading}
               className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors ${
                 !actionLoading
-                  ? 'bg-green-600 hover:bg-green-700 text-white'
+                  ? 'bg-[#b45f17] hover:bg-[#8a4912] text-white'
                   : 'bg-gray-300 text-gray-500 cursor-not-allowed'
               }`}
               title="Finalizar grupo y congelar comisión"

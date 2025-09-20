@@ -68,7 +68,7 @@ export default function GrupoCard({ grupo }) {
             </div>
             <div>
               <div className="text-gray-500 mb-1">Status</div>
-              <div className="font-medium text-orange-600">{getStatusText(grupo.status)}</div>
+              <div className="font-medium text-[#b45f17]">{getStatusText(grupo.status)}</div>
             </div>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function GrupoCard({ grupo }) {
               e.stopPropagation();
               setShowQR(!showQR);
             }}
-            className="bg-orange-600 hover:bg-orange-700 text-white px-3 py-1 rounded text-xs font-medium transition-colors whitespace-nowrap"
+            className="bg-[#b45f17] hover:bg-[#8a4912] text-white px-3 py-1 rounded text-xs font-medium transition-colors whitespace-nowrap"
           >
             Generar código QR
           </button>

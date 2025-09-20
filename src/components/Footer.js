@@ -73,7 +73,7 @@ export default function Footer() {
                         key={item.id}
                         onClick={() => router.push(item.path)}
                         className={`flex flex-col items-center gap-1 transition-colors ${
-                            isActive(item.path) ? 'text-[#B7804F]' : 'text-gray-400'
+                            isActive(item.path) ? 'text-[#b45f17]' : 'text-gray-400'
                         }`}
                     >
                         <div className="w-6 h-6">

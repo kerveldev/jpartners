@@ -349,7 +349,7 @@ export default function AsociadoDashboard() {
                                         </td>
                                         <td className="p-3">
                                             {pago.estado === "Pagado" ? (
-                                                <span className="inline-block bg-green-50 text-green-700 px-3 py-1 rounded-full font-semibold text-sm">
+                                                <span className="inline-block bg-[#b45f17]/10 text-[#b45f17] px-3 py-1 rounded-full font-semibold text-sm">
                                                     {pago.estado}
                                                 </span>
                                             ) : (

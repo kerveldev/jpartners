@@ -133,7 +133,7 @@ export default function CrearGrupo() {
             <div className="max-w-2xl mx-auto">
                 <Card className="bg-white shadow-lg rounded-lg">
                     <CardContent className="p-8">
-                        <h1 className="text-2xl font-medium text-[#B7804F] mb-2" style={{ fontFamily: 'Roboto Serif, serif' }}>
+                        <h1 className="text-2xl font-medium text-[#b45f17] mb-2" style={{ fontFamily: 'Roboto Serif, serif' }}>
                             Crear Nuevo Grupo
                         </h1>
                         <p className="text-gray-500 mb-8" style={{ fontFamily: 'Encode Sans, sans-serif' }}>
@@ -149,7 +149,7 @@ export default function CrearGrupo() {
                                     name="group_name"
                                     value={formData.group_name}
                                     onChange={handleInputChange}
-                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-500 placeholder:text-gray-400 focus:outline-none focus:border-[#B7804F]"
+                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-500 placeholder:text-gray-400 focus:outline-none focus:border-[#b45f17]"
                                     placeholder="Ej: Colegio San José 5° Grado"
                                     required
                                 />
@@ -164,7 +164,7 @@ export default function CrearGrupo() {
                                     type="date"
                                     value={formData.visit_date}
                                     onChange={handleInputChange}
-                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-500 focus:outline-none focus:border-[#B7804F]"
+                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-500 focus:outline-none focus:border-[#b45f17]"
                                     placeholder="DD/MM/AAAA"
                                     required
                                 />
@@ -180,7 +180,7 @@ export default function CrearGrupo() {
                                 <Button
                                     type="submit"
                                     disabled={loading}
-                                    className="w-full bg-[#B7804F] text-white hover:bg-[#9A6D42] py-4 rounded-lg font-medium text-lg"
+                                    className="w-full bg-[#b45f17] text-white hover:bg-[#8a4912] py-4 rounded-lg font-medium text-lg"
                                     style={{ fontFamily: 'Encode Sans, sans-serif' }}
                                 >
                                     {loading ? 'Cargando...' : 'Añadir visitantes'}
@@ -207,11 +207,11 @@ export default function CrearGrupo() {
                                                         </p>
                                                     </div>
                                                     <div className="flex items-center gap-2">
-                                                        <span className="text-[#B7804F] font-semibold">$200.00 MXN</span>
+                                                        <span className="text-[#b45f17] font-semibold">$200.00 MXN</span>
                                                         <button
                                                             type="button"
                                                             onClick={() => removeVisitor(visitor.id)}
-                                                            className="text-red-500 hover:text-red-700 text-sm px-2 py-1 rounded"
+                                                            className="bg-[#b45f17] text-white hover:bg-[#8a4912] text-sm px-2 py-1 rounded"
                                                         >
                                                             Eliminar
                                                         </button>
@@ -226,7 +226,7 @@ export default function CrearGrupo() {
                                             type="button"
                                             onClick={handleCreateGroup}
                                             disabled={loading}
-                                            className="w-full bg-[#B7804F] text-white hover:bg-[#9A6D42] py-4 rounded-lg font-medium text-lg"
+                                            className="w-full bg-[#b45f17] text-white hover:bg-[#8a4912] py-4 rounded-lg font-medium text-lg"
                                             style={{ fontFamily: 'Encode Sans, sans-serif' }}
                                         >
                                             {loading ? 'Creando Grupo...' : 'Crear Grupo'}
@@ -239,7 +239,7 @@ export default function CrearGrupo() {
                                 <button 
                                     type="button"
                                     onClick={() => router.push('/asociado')}
-                                    className="text-[#B7804F] text-sm underline" 
+                                    className="text-[#b45f17] text-sm underline" 
                                     style={{ fontFamily: 'Encode Sans, sans-serif' }}
                                 >
                                     Cancelar y volver al inicio

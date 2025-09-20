@@ -76,7 +76,7 @@ export default function EditarGrupoModal({ grupo, onSave, onClose, loading }) {
                 value={formData.group_name}
                 onChange={handleChange}
                 required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#b45f17] focus:border-transparent"
                 placeholder="Ingresa el nombre del grupo"
               />
             </div>
@@ -93,7 +93,7 @@ export default function EditarGrupoModal({ grupo, onSave, onClose, loading }) {
                 value={formData.visit_date}
                 onChange={handleChange}
                 required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#b45f17] focus:border-transparent"
               />
             </div>
 
@@ -108,7 +108,7 @@ export default function EditarGrupoModal({ grupo, onSave, onClose, loading }) {
                 name="origin_city"
                 value={formData.origin_city}
                 onChange={handleChange}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#b45f17] focus:border-transparent"
                 placeholder="Ingresa la ciudad de origen"
               />
             </div>
@@ -123,7 +123,7 @@ export default function EditarGrupoModal({ grupo, onSave, onClose, loading }) {
                 name="payment_method"
                 value={formData.payment_method}
                 onChange={handleChange}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#b45f17] focus:border-transparent"
               >
                 <option value="cash">Efectivo</option>
                 <option value="card">Tarjeta</option>
@@ -148,7 +148,7 @@ export default function EditarGrupoModal({ grupo, onSave, onClose, loading }) {
               className={`px-6 py-2 rounded-lg font-medium transition-colors ${
                 loading
                   ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                  : 'bg-orange-600 hover:bg-orange-700 text-white'
+                  : 'bg-[#b45f17] hover:bg-[#8a4912] text-white'
               }`}
             >
               {loading ? (

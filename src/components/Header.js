@@ -11,29 +11,29 @@ export default function Header() {
 
     return (
         <div className="flex items-center justify-between mb-6 px-4 py-3 bg-white shadow-sm">
-            <h1 
-                className="text-2xl font-medium text-gray-600 cursor-pointer hover:text-gray-800 transition-colors" 
+            <h1
+                className="text-2xl font-medium text-[#b45f17] cursor-pointer hover:text-[#8a4912] transition-colors"
                 style={{ fontFamily: 'Roboto Serif, serif' }}
                 onClick={() => handleNavigation('/')}
             >
                 LAS JARAS
             </h1>
             <div className="flex items-center gap-4">
-                <button 
+                <button
                     onClick={() => handleNavigation('/estado-cuenta')}
-                    className="text-gray-600 hover:text-gray-800 transition-colors"
+                    className="bg-[#b45f17] text-white px-4 py-2 rounded hover:bg-[#8a4912] transition-colors"
                 >
                     Estado de Cuenta
                 </button>
-                <button 
+                <button
                     onClick={() => handleNavigation('/mis-grupos')}
-                    className="text-gray-600 hover:text-gray-800 transition-colors"
+                    className="bg-[#b45f17] text-white px-4 py-2 rounded hover:bg-[#8a4912] transition-colors"
                 >
                     Mis Grupos
                 </button>
-                <button 
+                <button
                     onClick={() => handleNavigation('/perfil')}
-                    className="text-gray-600 hover:text-gray-800 transition-colors"
+                    className="bg-[#b45f17] text-white px-4 py-2 rounded hover:bg-[#8a4912] transition-colors"
                 >
                     Perfil
                 </button>

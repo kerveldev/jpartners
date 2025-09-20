@@ -74,7 +74,7 @@ export default function MisGruposDashboard() {
       <div className="max-w-4xl mx-auto px-6 py-8">
         {/* Header de la página */}
         <div className="mb-8">
-          <h1 className="text-2xl font-medium text-orange-600 mb-2">
+          <h1 className="text-2xl font-medium text-[#b45f17] mb-2">
             Lista de Mis Grupos
           </h1>
           <div className="text-sm text-gray-600">
@@ -130,7 +130,7 @@ export default function MisGruposDashboard() {
         {/* Botón crear nuevo grupo */}
         <div className="mt-12 mb-8">
           <button
-            className="w-full bg-orange-600 hover:bg-orange-700 text-white py-4 rounded-lg font-medium shadow-sm transition-colors"
+            className="w-full bg-[#b45f17] hover:bg-[#8a4912] text-white py-4 rounded-lg font-medium shadow-sm transition-colors"
             onClick={() => {
               // Navegar a la página de crear grupo
               window.location.href = '/asociado/crear';
