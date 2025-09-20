@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import SearchBar from '@/components/mis-grupos/SearchBar';
 import GrupoCard from '@/components/mis-grupos/GrupoCard';
 import Pagination from '@/components/mis-grupos/Pagination';
@@ -146,6 +147,7 @@ export default function MisGruposDashboard() {
           Al finalizar se generarán los pases y se enviará la confirmación
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

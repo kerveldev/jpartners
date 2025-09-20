@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 export default function VisitanteIndividual() {
     const router = useRouter();
@@ -428,31 +429,7 @@ export default function VisitanteIndividual() {
                 </Card>
             </div>
 
-            {/* Bottom Navigation */}
-            <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-2">
-                <div className="flex justify-around items-center max-w-md mx-auto">
-                    <button className="flex flex-col items-center gap-1 text-gray-400">
-                        <div className="w-6 h-6 bg-gray-300 rounded"></div>
-                        <span className="text-xs">Inicio</span>
-                    </button>
-                    <button className="flex flex-col items-center gap-1 text-gray-400">
-                        <div className="w-6 h-6 bg-gray-300 rounded"></div>
-                        <span className="text-xs">Grupos</span>
-                    </button>
-                    <button className="flex flex-col items-center gap-1 text-[#B7804F]">
-                        <div className="w-6 h-6 bg-[#B7804F] rounded"></div>
-                        <span className="text-xs">Crear</span>
-                    </button>
-                    <button className="flex flex-col items-center gap-1 text-gray-400">
-                        <div className="w-6 h-6 bg-gray-300 rounded"></div>
-                        <span className="text-xs">Pagos</span>
-                    </button>
-                    <button className="flex flex-col items-center gap-1 text-gray-400">
-                        <div className="w-6 h-6 bg-gray-300 rounded"></div>
-                        <span className="text-xs">Perfil</span>
-                    </button>
-                </div>
-            </div>
+            <Footer />
         </div>
     );
 }

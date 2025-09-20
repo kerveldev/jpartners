@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import VisitanteCard from '@/components/mis-grupos/VisitanteCard';
 import EditarGrupoModal from '@/components/mis-grupos/EditarGrupoModal';
 
@@ -439,8 +440,8 @@ export default function InformacionGrupo({ groupId }) {
           </div>
         </div>
 
-        {/* Botones de acción fijos en la parte inferior */}
-        <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-4">
+        {/* Botones de acción */}
+        <div className="bg-white border-t border-gray-200 px-4 py-4 mb-20">
           <div className="max-w-7xl mx-auto flex items-center justify-center gap-4">
             {/* Botón Guardar cambios */}
             <button
@@ -496,10 +497,8 @@ export default function InformacionGrupo({ groupId }) {
             loading={actionLoading}
           />
         )}
-
-        {/* Espacio adicional para los botones fijos */}
-        <div className="h-20"></div>
       </div>
+      <Footer />
     </div>
   );
 }
