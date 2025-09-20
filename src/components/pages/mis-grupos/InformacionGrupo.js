@@ -391,7 +391,7 @@ export default function InformacionGrupo({ groupId }) {
                   <div className="text-center px-4">
                     <button
                       onClick={() => handleDeleteVisitor(visitor.id)}
-                      className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded text-sm font-medium transition-colors"
+                      className="bg-red-800 hover:bg-red-600 text-white px-6 py-2 rounded text-sm font-medium transition-colors"
                     >
                       Eliminar
                     </button>
