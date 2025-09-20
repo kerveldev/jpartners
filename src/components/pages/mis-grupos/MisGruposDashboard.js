@@ -72,27 +72,20 @@ export default function MisGruposDashboard() {
       <Header />
 
       <div className="max-w-4xl mx-auto px-6 py-8">
-        {/* Header de la página con buscador */}
+        {/* Header de la página */}
         <div className="mb-8">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            {/* Título a la izquierda */}
-            <div>
-              <h1 className="text-2xl font-medium text-[#b45f17] mb-2">
-                Lista de Mis Grupos
-              </h1>
-              <div className="text-sm text-gray-600">
-                Mis grupos
-              </div>
-            </div>
-
-            {/* Buscador a la derecha */}
-            <div className="md:min-w-0 md:flex-shrink-0">
-              <SearchBar
-                onSearch={handleSearch}
-              />
-            </div>
+          <h1 className="text-2xl font-medium text-[#b45f17] mb-2">
+            Lista de Mis Grupos
+          </h1>
+          <div className="text-sm text-gray-600">
+            Mis grupos
           </div>
         </div>
+
+        {/* Barra de búsqueda */}
+        <SearchBar
+          onSearch={handleSearch}
+        />
 
         {/* Loading state */}
         {loading && (
@@ -123,39 +116,13 @@ export default function MisGruposDashboard() {
               )}
             </div>
 
-            {/* Información de paginación y controles */}
+            {/* Paginación */}
             {totalPages > 1 && (
-              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                  {/* Información de elementos */}
-                  <div className="text-sm text-gray-700">
-                    Mostrando{" "}
-                    <span className="font-medium">
-                      {((currentPage - 1) * 10) + 1}
-                    </span>{" "}
-                    a{" "}
-                    <span className="font-medium">
-                      {Math.min(currentPage * 10, totalItems)}
-                    </span>{" "}
-                    de{" "}
-                    <span className="font-medium">{totalItems}</span> grupos
-                  </div>
-
-                  {/* Controles de paginación */}
-                  <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    onPageChange={handlePageChange}
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Resumen cuando hay elementos */}
-            {!loading && !error && totalItems > 0 && (
-              <div className="text-center text-sm text-gray-500 mt-4">
-                Total de grupos: {totalItems}
-              </div>
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
             )}
           </>
         )}
@@ -163,7 +130,7 @@ export default function MisGruposDashboard() {
         {/* Botón crear nuevo grupo */}
         <div className="mt-12 mb-8">
           <button
-            className="w-full bg-[#b45f17] hover:bg-[#8a4912] text-white py-4 rounded-lg font-medium shadow-sm transition-colors"
+            className="w-full bg-[#b45f17] hover:bg-[#9a4f14] text-white py-4 rounded-lg font-medium shadow-sm transition-colors"
             onClick={() => {
               // Navegar a la página de crear grupo
               window.location.href = '/asociado/crear';
@@ -171,11 +138,11 @@ export default function MisGruposDashboard() {
           >
             Crear nuevo grupo
           </button>
+        </div>
 
-          {/* Leyenda del botón */}
-          <div className="text-center text-xs text-gray-500 mt-3">
-            Al finalizar, se generarán los pases y se enviará la confirmación
-          </div>
+        {/* Footer de confirmación */}
+        <div className="text-center text-xs text-gray-500">
+          Al finalizar, se generarán los pases y se enviará la confirmación
         </div>
       </div>
       <Footer />

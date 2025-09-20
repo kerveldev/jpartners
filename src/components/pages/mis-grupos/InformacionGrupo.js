@@ -291,7 +291,7 @@ export default function InformacionGrupo({ groupId }) {
       <div className="max-w-4xl mx-auto px-6 py-8">
         {/* Header de la página */}
         <div className="mb-8">
-          <h1 className="text-2xl font-medium text-orange-600 mb-2">
+          <h1 className="text-2xl font-medium text-[#b45f17] mb-2">
             Información del Grupo
           </h1>
           <div className="text-sm text-gray-600">
@@ -304,7 +304,7 @@ export default function InformacionGrupo({ groupId }) {
           <div className="grid grid-cols-3 gap-8">
             {/* Columna 1 - Resumen del Grupo */}
             <div>
-              <h3 className="text-sm font-medium text-gray-900 mb-4">Resumen del Grupo</h3>
+              <h3 className="text-sm font-medium text-[#b45f17] mb-4">Resumen del Grupo</h3>
               <div className="space-y-3">
                 <div>
                   <div className="text-sm text-gray-500">Total visitantes</div>
@@ -319,7 +319,7 @@ export default function InformacionGrupo({ groupId }) {
 
             {/* Columna 2 - Precio total estimado */}
             <div>
-              <h3 className="text-sm font-medium text-gray-900 mb-4">Precio total estimado</h3>
+              <h3 className="text-sm font-medium text-[#b45f17] mb-4">Precio total estimado</h3>
               <div className="text-2xl font-bold text-gray-900 mb-2">${grupo.total_price || '1,200.00'} MXN</div>
               <div className="space-y-1">
                 <div className="text-sm text-gray-500">
@@ -333,10 +333,10 @@ export default function InformacionGrupo({ groupId }) {
 
             {/* Columna 3 - Botones de acción */}
             <div className="flex flex-col gap-3">
-              <button className="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded text-sm font-medium transition-colors">
+              <button className="bg-[#b45f17] hover:bg-[#9a4f14] text-white px-4 py-2 rounded text-sm font-medium transition-colors">
                 Imprimir
               </button>
-              <button className="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded text-sm font-medium transition-colors">
+              <button className="bg-[#b45f17] hover:bg-[#9a4f14] text-white px-4 py-2 rounded text-sm font-medium transition-colors">
                 Descargar
               </button>
             </div>
@@ -345,7 +345,7 @@ export default function InformacionGrupo({ groupId }) {
 
         {/* Título de Visitantes */}
         <div className="mb-4">
-          <h2 className="text-lg font-medium text-gray-900">Visitantes</h2>
+          <h2 className="text-lg font-medium text-[#b45f17]">Visitantes</h2>
         </div>
 
         {/* Lista de visitantes */}
@@ -375,7 +375,10 @@ export default function InformacionGrupo({ groupId }) {
 
                   {/* Botones de acción */}
                   <div className="flex items-center gap-4">
-                    <button className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded text-sm font-medium transition-colors">
+                    <button
+                      onClick={() => handleDeleteVisitor(visitor.id)}
+                      className="bg-[#b45f17] hover:bg-[#9a4f14] text-white px-4 py-2 rounded text-sm font-medium transition-colors"
+                    >
                       Eliminar
                     </button>
 
@@ -414,13 +417,13 @@ export default function InformacionGrupo({ groupId }) {
         <div className="flex gap-4 mb-8">
           <button
             onClick={() => setShowEditModal(true)}
-            className="flex-1 bg-orange-600 hover:bg-orange-700 text-white py-3 rounded-lg font-medium transition-colors"
+            className="flex-1 bg-[#b45f17] hover:bg-[#9a4f14] text-white py-3 rounded-lg font-medium transition-colors"
           >
             Guardar cambios
           </button>
           <button
             onClick={handleFinalizeGroup}
-            className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-medium transition-colors"
+            className="flex-1 bg-[#b45f17] hover:bg-[#9a4f14] text-white py-3 rounded-lg font-medium transition-colors"
           >
             Finalizar Grupo
           </button>

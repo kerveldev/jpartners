@@ -103,7 +103,7 @@ export default function GrupoCard({ grupo }) {
               e.stopPropagation();
               setShowQR(!showQR);
             }}
-            className="bg-[#b45f17] hover:bg-[#8a4912] text-white px-3 py-1 rounded text-xs font-medium transition-colors whitespace-nowrap"
+            className="bg-[#b45f17] hover:bg-[#9a4f14] text-white px-3 py-1 rounded text-xs font-medium transition-colors whitespace-nowrap"
           >
             Generar código QR
           </button>
