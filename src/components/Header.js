@@ -18,26 +18,26 @@ export default function Header() {
             >
                 LAS JARAS
             </h1>
-            <div className="flex items-center gap-4">
-                <button
+            <div className="flex items-center gap-6">
+                <a
                     onClick={() => handleNavigation('/estado-cuenta')}
-                    className="bg-[#b45f17] text-white px-4 py-2 rounded hover:bg-[#8a4912] transition-colors"
+                    className="text-[#b45f17] hover:text-[#8a4912] transition-colors cursor-pointer font-medium"
                 >
                     Estado de Cuenta
-                </button>
-                <button
+                </a>
+                <a
                     onClick={() => handleNavigation('/mis-grupos')}
-                    className="bg-[#b45f17] text-white px-4 py-2 rounded hover:bg-[#8a4912] transition-colors"
+                    className="text-[#b45f17] hover:text-[#8a4912] transition-colors cursor-pointer font-medium"
                 >
                     Mis Grupos
-                </button>
-                <button
+                </a>
+                <a
                     onClick={() => handleNavigation('/perfil')}
-                    className="bg-[#b45f17] text-white px-4 py-2 rounded hover:bg-[#8a4912] transition-colors"
+                    className="text-[#b45f17] hover:text-[#8a4912] transition-colors cursor-pointer font-medium"
                 >
                     Perfil
-                </button>
-                <div className="flex items-center gap-2">
+                </a>
+                <div className="flex items-center gap-2 ml-4">
                     <div className="w-8 h-8 bg-gray-300 rounded-full"></div>
                     <span className="text-sm text-gray-600">Carlos M.</span>
                 </div>
