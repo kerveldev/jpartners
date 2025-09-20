@@ -171,11 +171,11 @@ export default function MisGruposDashboard() {
           >
             Crear nuevo grupo
           </button>
-        </div>
 
-        {/* Footer de confirmación */}
-        <div className="text-center text-xs text-gray-500">
-          Al finalizar, se generarán los pases y se enviará la confirmación
+          {/* Leyenda del botón */}
+          <div className="text-center text-xs text-gray-500 mt-3">
+            Al finalizar, se generarán los pases y se enviará la confirmación
+          </div>
         </div>
       </div>
       <Footer />
