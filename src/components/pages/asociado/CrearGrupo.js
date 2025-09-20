@@ -21,11 +21,25 @@ export default function CrearGrupo() {
         // Load visitors from sessionStorage
         const visitors = JSON.parse(sessionStorage.getItem('addedVisitors') || '[]');
         setAddedVisitors(visitors);
+
+        // Load group data from sessionStorage if it exists
+        const storedGroupData = sessionStorage.getItem('groupData');
+        if (storedGroupData) {
+            const parsedGroupData = JSON.parse(storedGroupData);
+            setFormData(prev => ({
+                ...prev,
+                ...parsedGroupData
+            }));
+        }
     }, []);
 
     function handleInputChange(e) {
         const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
+        const updatedData = { ...formData, [name]: value };
+        setFormData(updatedData);
+
+        // Update sessionStorage to maintain persistence
+        sessionStorage.setItem('groupData', JSON.stringify(updatedData));
     }
 
     function removeVisitor(visitorId) {
