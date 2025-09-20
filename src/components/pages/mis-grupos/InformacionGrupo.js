@@ -430,7 +430,7 @@ export default function InformacionGrupo({ groupId }) {
         </div>
 
         {/* Footer de confirmación */}
-        <div className="text-center text-xs text-gray-500">
+        <div className="text-center text-xs text-gray-500 mb-8">
           Al finalizar, se generarán los pases y se enviará la confirmación
         </div>
 
