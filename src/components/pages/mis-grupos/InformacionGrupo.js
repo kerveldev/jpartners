@@ -367,54 +367,66 @@ export default function InformacionGrupo({ groupId }) {
             filteredVisitors.map((visitor, index) => (
               <div key={visitor.id || index} className="bg-white rounded-lg border border-gray-200 p-6">
                 <div className="flex items-center justify-between">
-                  {/* Información del visitante */}
+                  {/* Información del visitante - izquierda */}
                   <div className="flex-1">
                     <h3 className="font-semibold text-lg text-gray-900 mb-1">
                       {visitor.first_name || 'Miguel'} {visitor.last_name || 'Rodriguez'}
                     </h3>
-                    <p className="text-sm text-gray-500 mb-4">
+                    <p className="text-sm text-gray-500 mb-2">
                       Adulto • {visitor.age || '42'} años
                     </p>
-
-                    <div className="flex items-center gap-16 text-sm">
-                      <div>
-                        <div className="text-gray-500 mb-1">ID: {visitor.id || '2024-1001'}</div>
-                      </div>
-                      <div>
-                        <div className="font-medium text-gray-900">${visitor.price || '240.00'} MXN</div>
-                      </div>
+                    <div className="text-sm text-gray-500">
+                      ID: {visitor.id || '2024-1001'}
                     </div>
                   </div>
 
-                  {/* Botones de acción */}
-                  <div className="flex items-center gap-4">
+                  {/* Precio - centro */}
+                  <div className="text-center px-4">
+                    <div className="font-medium text-gray-900 text-lg">
+                      ${visitor.price || '240.00'} MXN
+                    </div>
+                  </div>
+
+                  {/* Botón eliminar - centro */}
+                  <div className="text-center px-4">
                     <button
                       onClick={() => handleDeleteVisitor(visitor.id)}
-                      className="bg-[#b45f17] hover:bg-[#9a4f14] text-white px-4 py-2 rounded text-sm font-medium transition-colors"
+                      className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded text-sm font-medium transition-colors"
                     >
                       Eliminar
                     </button>
+                  </div>
 
-                    {/* Código QR */}
-                    <div className="w-16 h-16 border-2 border-gray-900 flex items-center justify-center bg-white">
-                      <div className="w-12 h-12 grid grid-cols-8 gap-px">
-                        {[
-                          1,1,1,1,1,1,1,0,
-                          1,0,0,0,0,0,1,0,
-                          1,0,1,1,1,0,1,0,
-                          1,0,1,1,1,0,1,0,
-                          1,0,1,1,1,0,1,0,
-                          1,0,0,0,0,0,1,0,
-                          1,1,1,1,1,1,1,0,
-                          0,0,0,0,0,0,0,0
-                        ].map((cell, i) => (
-                          <div
-                            key={i}
-                            className={`w-1 h-1 ${cell ? 'bg-black' : 'bg-white'}`}
-                          />
-                        ))}
+                  {/* Código QR o placeholder - derecha */}
+                  <div className="flex-shrink-0">
+                    {visitor.qr_code ? (
+                      <div className="w-16 h-16 border-2 border-gray-900 flex items-center justify-center bg-white">
+                        <div className="w-12 h-12 grid grid-cols-8 gap-px">
+                          {[
+                            1,1,1,1,1,1,1,0,
+                            1,0,0,0,0,0,1,0,
+                            1,0,1,1,1,0,1,0,
+                            1,0,1,1,1,0,1,0,
+                            1,0,1,1,1,0,1,0,
+                            1,0,0,0,0,0,1,0,
+                            1,1,1,1,1,1,1,0,
+                            0,0,0,0,0,0,0,0
+                          ].map((cell, i) => (
+                            <div
+                              key={i}
+                              className={`w-1 h-1 ${cell ? 'bg-black' : 'bg-white'}`}
+                            />
+                          ))}
+                        </div>
                       </div>
-                    </div>
+                    ) : (
+                      <div className="w-16 h-16 border-2 border-dashed border-gray-300 flex flex-col items-center justify-center bg-gray-50 rounded">
+                        <svg className="w-6 h-6 text-gray-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                        </svg>
+                        <span className="text-xs text-gray-400">QR</span>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
