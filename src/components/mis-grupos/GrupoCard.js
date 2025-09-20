@@ -10,24 +10,10 @@ export default function GrupoCard({ grupo }) {
     if (!dateString) return '';
     const date = new Date(dateString);
     return date.toLocaleDateString('es-ES', {
-      day: '2-digit',
+      day: 'numeric',
       month: 'long',
       year: 'numeric'
     });
-  };
-
-  // Obtener color del estado
-  const getStatusColor = (status) => {
-    switch (status?.toLowerCase()) {
-      case 'active':
-        return 'text-green-600 bg-green-50';
-      case 'past':
-        return 'text-gray-600 bg-gray-50';
-      case 'cancelled':
-        return 'text-red-600 bg-red-50';
-      default:
-        return 'text-gray-600 bg-gray-50';
-    }
   };
 
   // Obtener texto del estado
@@ -40,18 +26,12 @@ export default function GrupoCard({ grupo }) {
       case 'cancelled':
         return 'Cancelado';
       default:
-        return status || 'Sin estado';
+        return 'Activo';
     }
-  };
-
-  // Generar código QR simple (en producción usar una librería de QR)
-  const generateQRData = (grupoId) => {
-    return `https://lasjaras.com/grupo/${grupoId}`;
   };
 
   // Manejar click en la tarjeta
   const handleCardClick = (e) => {
-    // Evitar navegación si se hace click en botones
     if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
       return;
     }
@@ -59,102 +39,76 @@ export default function GrupoCard({ grupo }) {
   };
 
   return (
-    <div 
-      className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 cursor-pointer hover:shadow-md transition-shadow"
+    <div
+      className="bg-white rounded-lg border border-gray-200 p-6 cursor-pointer hover:shadow-sm transition-shadow mb-4"
       onClick={handleCardClick}
     >
       <div className="flex items-start justify-between">
         {/* Información principal del grupo */}
         <div className="flex-1">
-          <div className="flex items-start gap-6">
-            {/* Columna izquierda - Info básica */}
-            <div className="flex-1">
-              <h3 className="font-semibold text-lg text-gray-900 mb-2">
-                {grupo.group_name || 'Nombre del grupo'}
-              </h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Fecha de visita: {formatDate(grupo.visit_date)}
-              </p>
-              
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div>
-                  <span className="text-gray-500">Visitantes</span>
-                  <div className="font-medium">{grupo.visitors_count || 0}</div>
-                </div>
-                <div>
-                  <span className="text-gray-500">Comisión</span>
-                  <div className="font-medium">${grupo.commission_total || '0'}</div>
-                </div>
-              </div>
-            </div>
+          <h3 className="font-semibold text-lg text-gray-900 mb-1">
+            {grupo.group_name || 'Excursión Cascada El Salto'}
+          </h3>
+          <p className="text-sm text-gray-500 mb-6">
+            Creado: {formatDate(grupo.created_at) || '15 mayo 2023'}
+          </p>
 
-            {/* Columna central - Fecha del evento */}
-            <div className="text-center">
-              <div className="text-sm text-gray-500 mb-1">Fecha</div>
-              <div className="font-medium">
-                {formatDate(grupo.visit_date)}
-              </div>
+          <div className="flex items-start gap-20 text-sm">
+            <div>
+              <div className="text-gray-500 mb-1">Visitantes</div>
+              <div className="font-medium text-gray-900">{grupo.visitors_count || '32'}</div>
             </div>
-
-            {/* Columna derecha - Estado */}
-            <div className="text-center">
-              <div className="text-sm text-gray-500 mb-1">Status</div>
-              <span className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(grupo.status)}`}>
-                {getStatusText(grupo.status)}
-              </span>
+            <div>
+              <div className="text-gray-500 mb-1">Comisión</div>
+              <div className="font-medium text-gray-900">${grupo.commission_total || '960'}</div>
+            </div>
+            <div>
+              <div className="text-gray-500 mb-1">Fecha</div>
+              <div className="font-medium text-gray-900">{formatDate(grupo.visit_date) || '28 mayo 2023'}</div>
+            </div>
+            <div>
+              <div className="text-gray-500 mb-1">Status</div>
+              <div className="font-medium text-orange-600">{getStatusText(grupo.status)}</div>
             </div>
           </div>
         </div>
 
-        {/* Sección de códigos QR */}
-        <div className="ml-6 flex flex-col items-center gap-3">
+        {/* Sección de código QR */}
+        <div className="flex flex-col items-center gap-3 ml-8">
           {/* QR Code */}
-          <div className="w-20 h-20 bg-gray-900 flex items-center justify-center">
-            <div className="w-16 h-16 bg-white flex items-center justify-center">
-              {/* QR pattern simplificado */}
-              <div className="grid grid-cols-8 gap-px w-12 h-12">
-                {Array.from({ length: 64 }, (_, i) => (
-                  <div
-                    key={i}
-                    className={`w-1 h-1 ${
-                      Math.random() > 0.5 ? 'bg-black' : 'bg-white'
-                    }`}
-                  />
-                ))}
-              </div>
+          <div className="w-16 h-16 border-2 border-gray-900 flex items-center justify-center bg-white">
+            <div className="w-12 h-12 grid grid-cols-8 gap-px">
+              {/* Patrón QR más realista */}
+              {[
+                1,1,1,1,1,1,1,0,
+                1,0,0,0,0,0,1,0,
+                1,0,1,1,1,0,1,0,
+                1,0,1,1,1,0,1,0,
+                1,0,1,1,1,0,1,0,
+                1,0,0,0,0,0,1,0,
+                1,1,1,1,1,1,1,0,
+                0,0,0,0,0,0,0,0
+              ].map((cell, i) => (
+                <div
+                  key={i}
+                  className={`w-1 h-1 ${cell ? 'bg-black' : 'bg-white'}`}
+                />
+              ))}
             </div>
           </div>
 
           {/* Botón Generar Código QR */}
-          <button 
-            onClick={() => setShowQR(!showQR)}
-            className="bg-orange-600 hover:bg-orange-700 text-white px-3 py-1 rounded text-xs font-medium transition-colors"
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowQR(!showQR);
+            }}
+            className="bg-orange-600 hover:bg-orange-700 text-white px-3 py-1 rounded text-xs font-medium transition-colors whitespace-nowrap"
           >
-            Generar Código QR
+            Generar código QR
           </button>
-
-          {/* Botón de acción adicional */}
-          {grupo.status === 'active' && (
-            <button className="text-orange-600 hover:text-orange-700 text-xs underline">
-              Generar Código QR
-            </button>
-          )}
         </div>
       </div>
-
-      {/* Modal o información expandida del QR */}
-      {showQR && (
-        <div className="mt-4 p-4 bg-gray-50 rounded-lg border-t">
-          <div className="text-center">
-            <p className="text-sm text-gray-600 mb-2">
-              Código QR para el grupo: {grupo.group_name}
-            </p>
-            <p className="text-xs text-gray-500">
-              URL: {generateQRData(grupo.id)}
-            </p>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

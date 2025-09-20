@@ -26,13 +26,13 @@ export default function MisGruposDashboard() {
       const response = await fetch(
         `https://lasjaras-api.kerveldev.com/api/promoter-groups?promoter_id=${promoterId}&status=${statusFilter}&per_page=10&page=${page}`
       );
-      
+
       if (!response.ok) {
         throw new Error('Error al cargar los grupos');
       }
-      
+
       const data = await response.json();
-      
+
       setGrupos(data.data || []);
       setTotalPages(data.meta?.last_page || 1);
       setTotalItems(data.meta?.total || 0);
@@ -70,11 +70,11 @@ export default function MisGruposDashboard() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
-      <div className="max-w-7xl mx-auto px-4 py-6">
+
+      <div className="max-w-4xl mx-auto px-6 py-8">
         {/* Header de la página */}
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold text-orange-600 mb-2">
+        <div className="mb-8">
+          <h1 className="text-2xl font-medium text-orange-600 mb-2">
             Lista de Mis Grupos
           </h1>
           <div className="text-sm text-gray-600">
@@ -82,11 +82,9 @@ export default function MisGruposDashboard() {
           </div>
         </div>
 
-        {/* Barra de búsqueda y filtros */}
-        <SearchBar 
+        {/* Barra de búsqueda */}
+        <SearchBar
           onSearch={handleSearch}
-          onStatusChange={handleStatusChange}
-          statusFilter={statusFilter}
         />
 
         {/* Loading state */}
@@ -106,7 +104,7 @@ export default function MisGruposDashboard() {
         {/* Lista de grupos */}
         {!loading && !error && (
           <>
-            <div className="space-y-4 mb-6">
+            <div className="space-y-0 mb-8">
               {filteredGrupos.length > 0 ? (
                 filteredGrupos.map((grupo) => (
                   <GrupoCard key={grupo.id} grupo={grupo} />
@@ -120,7 +118,7 @@ export default function MisGruposDashboard() {
 
             {/* Paginación */}
             {totalPages > 1 && (
-              <Pagination 
+              <Pagination
                 currentPage={currentPage}
                 totalPages={totalPages}
                 onPageChange={handlePageChange}
@@ -130,9 +128,9 @@ export default function MisGruposDashboard() {
         )}
 
         {/* Botón crear nuevo grupo */}
-        <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2">
-          <button 
-            className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-lg font-medium shadow-lg transition-colors"
+        <div className="mt-12 mb-8">
+          <button
+            className="w-full bg-orange-600 hover:bg-orange-700 text-white py-4 rounded-lg font-medium shadow-sm transition-colors"
             onClick={() => {
               // Navegar a la página de crear grupo
               window.location.href = '/asociado/crear';
@@ -143,8 +141,8 @@ export default function MisGruposDashboard() {
         </div>
 
         {/* Footer de confirmación */}
-        <div className="text-center text-xs text-gray-500 mt-8 mb-20">
-          Al finalizar se generarán los pases y se enviará la confirmación
+        <div className="text-center text-xs text-gray-500">
+          Al finalizar, se generarán los pases y se enviará la confirmación
         </div>
       </div>
       <Footer />
