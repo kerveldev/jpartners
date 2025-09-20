@@ -10,12 +10,12 @@ export default function SearchBar({ onSearch }) {
   };
 
   return (
-    <div className="mb-6">
+    <div>
       {/* Barra de búsqueda */}
       <div className="relative max-w-md">
         <input
           type="text"
-          placeholder="Buscar visitante"
+          placeholder="Buscar grupo"
           value={searchTerm}
           onChange={handleSearchChange}
           className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-md text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#b45f17] focus:border-[#b45f17]"
