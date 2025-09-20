@@ -116,13 +116,39 @@ export default function MisGruposDashboard() {
               )}
             </div>
 
-            {/* Paginación */}
+            {/* Información de paginación y controles */}
             {totalPages > 1 && (
-              <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={handlePageChange}
-              />
+              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                  {/* Información de elementos */}
+                  <div className="text-sm text-gray-700">
+                    Mostrando{" "}
+                    <span className="font-medium">
+                      {((currentPage - 1) * 10) + 1}
+                    </span>{" "}
+                    a{" "}
+                    <span className="font-medium">
+                      {Math.min(currentPage * 10, totalItems)}
+                    </span>{" "}
+                    de{" "}
+                    <span className="font-medium">{totalItems}</span> grupos
+                  </div>
+
+                  {/* Controles de paginación */}
+                  <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    onPageChange={handlePageChange}
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Resumen cuando hay elementos */}
+            {!loading && !error && totalItems > 0 && (
+              <div className="text-center text-sm text-gray-500 mt-4">
+                Total de grupos: {totalItems}
+              </div>
             )}
           </>
         )}
