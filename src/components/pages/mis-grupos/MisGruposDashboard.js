@@ -72,20 +72,27 @@ export default function MisGruposDashboard() {
       <Header />
 
       <div className="max-w-4xl mx-auto px-6 py-8">
-        {/* Header de la página */}
+        {/* Header de la página con buscador */}
         <div className="mb-8">
-          <h1 className="text-2xl font-medium text-[#b45f17] mb-2">
-            Lista de Mis Grupos
-          </h1>
-          <div className="text-sm text-gray-600">
-            Mis grupos
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            {/* Título a la izquierda */}
+            <div>
+              <h1 className="text-2xl font-medium text-[#b45f17] mb-2">
+                Lista de Mis Grupos
+              </h1>
+              <div className="text-sm text-gray-600">
+                Mis grupos
+              </div>
+            </div>
+
+            {/* Buscador a la derecha */}
+            <div className="md:min-w-0 md:flex-shrink-0">
+              <SearchBar
+                onSearch={handleSearch}
+              />
+            </div>
           </div>
         </div>
-
-        {/* Barra de búsqueda */}
-        <SearchBar
-          onSearch={handleSearch}
-        />
 
         {/* Loading state */}
         {loading && (
@@ -138,11 +145,11 @@ export default function MisGruposDashboard() {
           >
             Crear nuevo grupo
           </button>
-        </div>
 
-        {/* Footer de confirmación */}
-        <div className="text-center text-xs text-gray-500">
-          Al finalizar, se generarán los pases y se enviará la confirmación
+          {/* Leyenda del botón */}
+          <div className="text-center text-xs text-gray-500 mt-3">
+            Al finalizar, se generarán los pases y se enviará la confirmación
+          </div>
         </div>
       </div>
       <Footer />
