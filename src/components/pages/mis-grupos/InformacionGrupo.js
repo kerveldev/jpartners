@@ -343,6 +343,19 @@ export default function InformacionGrupo({ groupId }) {
           </div>
         </div>
 
+        {/* Botón añadir visitante - full width */}
+        <div className="mb-4">
+          <button
+            onClick={handleAddVisitor}
+            className="w-full bg-[#b45f17] hover:bg-[#8a4912] text-white px-4 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            </svg>
+            Añadir Visitante
+          </button>
+        </div>
+
         {/* Título de Visitantes */}
         <div className="mb-4">
           <h2 className="text-lg font-medium text-[#b45f17]">Visitantes</h2>
