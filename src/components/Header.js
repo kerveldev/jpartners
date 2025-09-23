@@ -27,7 +27,7 @@ export default function Header() {
                 >
                     Estado de Cuenta
                 </a>
-                <a
+                <button
                     onClick={() => handleNavigation('/mis-grupos')}
                     className="text-[#b45f17] hover:text-[#8a4912] transition-colors cursor-pointer font-medium"
                 >
