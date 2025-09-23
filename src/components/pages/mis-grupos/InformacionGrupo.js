@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import VisitanteCard from '@/components/mis-grupos/VisitanteCard';
 import EditarGrupoModal from '@/components/mis-grupos/EditarGrupoModal';
 
@@ -22,13 +23,13 @@ export default function InformacionGrupo({ groupId }) {
     try {
       setLoading(true);
       const url = `https://lasjaras-api.kerveldev.com/api/promoter-groups/${groupId}?promoter_id=${promoterId}${searchTerm ? `&q=${searchTerm}` : ''}`;
-      
+
       const response = await fetch(url);
-      
+
       if (!response.ok) {
         throw new Error('Error al cargar la información del grupo');
       }
-      
+
       const data = await response.json();
       setGrupo(data);
     } catch (err) {
@@ -171,7 +172,7 @@ export default function InformacionGrupo({ groupId }) {
     // Guardar el ID del grupo actual para regresar después
     sessionStorage.setItem('currentGroupId', groupId);
     sessionStorage.setItem('addingToExistingGroup', 'true');
-    
+
     // Guardar datos del grupo actual para el contexto
     const groupContext = {
       group_name: grupo.group_name,
@@ -181,7 +182,7 @@ export default function InformacionGrupo({ groupId }) {
       promoter_id: promoterId
     };
     sessionStorage.setItem('groupData', JSON.stringify(groupContext));
-    
+
     // Redirigir a la página de añadir visitante
     router.push('/asociado/visitante');
   };
@@ -192,7 +193,7 @@ export default function InformacionGrupo({ groupId }) {
     const date = new Date(dateString);
     return date.toLocaleDateString('es-ES', {
       day: '2-digit',
-      month: 'long',
+      month: '2-digit',
       year: 'numeric'
     });
   };
@@ -201,7 +202,7 @@ export default function InformacionGrupo({ groupId }) {
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
       case 'active':
-        return 'text-green-600 bg-green-50';
+        return 'text-[#b45f17] bg-[#b45f17]/10';
       case 'past':
         return 'text-gray-600 bg-gray-50';
       case 'cancelled':
@@ -254,7 +255,7 @@ export default function InformacionGrupo({ groupId }) {
     return (
       <div className="min-h-screen bg-gray-50">
         <Header />
-        <div className="max-w-7xl mx-auto px-4 py-6">
+        <div className="max-w-4xl mx-auto px-6 py-8">
           <div className="bg-red-50 border border-red-200 rounded-md p-4">
             <div className="text-red-800">Error: {error}</div>
           </div>
@@ -267,7 +268,7 @@ export default function InformacionGrupo({ groupId }) {
     return (
       <div className="min-h-screen bg-gray-50">
         <Header />
-        <div className="max-w-7xl mx-auto px-4 py-6">
+        <div className="max-w-4xl mx-auto px-6 py-8">
           <div className="text-center py-12 text-gray-500">
             No se encontró información del grupo
           </div>
@@ -286,205 +287,176 @@ export default function InformacionGrupo({ groupId }) {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
-      <div className="max-w-7xl mx-auto px-4 py-6">
-        {/* Botón de regreso */}
-        <button
-          onClick={handleBack}
-          className="flex items-center gap-2 text-gray-600 hover:text-gray-800 mb-6"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-          Volver a Mis Grupos
-        </button>
 
+      <div className="max-w-4xl mx-auto px-6 py-8">
         {/* Header de la página */}
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold text-orange-600 mb-2">
+        <div className="mb-8">
+          <h1 className="text-2xl font-medium text-[#b45f17] mb-2">
             Información del Grupo
           </h1>
+          <div className="text-sm text-gray-600">
+            Grupo: Excursión Cascada El Salto - 15 mayo 2023
+          </div>
         </div>
 
-        {/* Contenido principal */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Columna izquierda - Información básica del grupo */}
-          <div className="lg:col-span-1">
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">
-                {grupo.group_name}
-              </h2>
-              
-              <div className="space-y-3 text-sm">
+        {/* Sección de información del grupo */}
+        <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
+          <div className="grid grid-cols-3 gap-8">
+            {/* Columna 1 - Resumen del Grupo */}
+            <div>
+              <h3 className="text-sm font-medium text-[#b45f17] mb-4">Resumen del Grupo</h3>
+              <div className="space-y-3">
                 <div>
-                  <span className="text-gray-500">Fecha de visita:</span>
-                  <div className="font-medium">{formatDate(grupo.visit_date)}</div>
+                  <div className="text-sm text-gray-500">Total visitantes</div>
+                  <div className="text-lg font-semibold text-gray-900">{grupo.visitors_count || 5} personas</div>
                 </div>
-                
                 <div>
-                  <span className="text-gray-500">Estado:</span>
-                  <div>
-                    <span className={`inline-block px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(grupo.status)}`}>
-                      {getStatusText(grupo.status)}
-                    </span>
-                  </div>
-                </div>
-
-                <div>
-                  <span className="text-gray-500">Banda:</span>
-                  <div className="font-medium">{grupo.band || 'No especificada'}</div>
-                </div>
-
-                <div>
-                  <span className="text-gray-500">Precio público:</span>
-                  <div className="font-medium">${grupo.public_price || '0'}</div>
-                </div>
-
-                <div>
-                  <span className="text-gray-500">Precio promotor:</span>
-                  <div className="font-medium">${grupo.promoter_net || '0'}</div>
+                  <div className="text-sm text-gray-500">Comisión estimada</div>
+                  <div className="text-lg font-semibold text-gray-900">${grupo.commission_total || '180.00'} MXN</div>
                 </div>
               </div>
+            </div>
+
+            {/* Columna 2 - Precio total estimado */}
+            <div>
+              <h3 className="text-sm font-medium text-[#b45f17] mb-4">Precio total estimado</h3>
+              <div className="text-2xl font-bold text-gray-900 mb-2">${grupo.total_price || '1,200.00'} MXN</div>
+              <div className="space-y-1">
+                <div className="text-sm text-gray-500">
+                  Fecha de visita
+                </div>
+                <div className="text-sm font-medium text-gray-900">
+                  {formatDate(grupo.visit_date) || '24/06/2023'}
+                </div>
+              </div>
+            </div>
+
+            {/* Columna 3 - Botones de acción */}
+            <div className="flex flex-col gap-3">
+              <button className="bg-[#b45f17] hover:bg-[#9a4f14] text-white px-4 py-2 rounded text-sm font-medium transition-colors">
+                Imprimir
+              </button>
+              <button className="bg-[#b45f17] hover:bg-[#9a4f14] text-white px-4 py-2 rounded text-sm font-medium transition-colors">
+                Descargar
+              </button>
             </div>
           </div>
+        </div>
 
-          {/* Columna central y derecha - Resumen y lista de visitantes */}
-          <div className="lg:col-span-2">
-            {/* Resumen */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Resumen del Grupo</h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
-                <div>
-                  <div className="text-2xl font-bold text-gray-900">{grupo.visitors_count || 0}</div>
-                  <div className="text-sm text-gray-500">personas</div>
-                </div>
-                
-                <div>
-                  <div className="text-2xl font-bold text-green-600">${grupo.total_price || '0'}</div>
-                  <div className="text-sm text-gray-500">Total precio</div>
-                </div>
-                
-                <div>
-                  <div className="text-2xl font-bold text-blue-600">${grupo.total_net || '0'}</div>
-                  <div className="text-sm text-gray-500">Total neto</div>
-                </div>
-                
-                <div>
-                  <div className="text-2xl font-bold text-orange-600">${grupo.commission_total || '0'}</div>
-                  <div className="text-sm text-gray-500">Comisión total</div>
-                </div>
-              </div>
-            </div>
+        {/* Botón añadir visitante - full width */}
+        <div className="mb-4">
+          <button
+            onClick={handleAddVisitor}
+            className="w-full bg-[#b45f17] hover:bg-[#8a4912] text-white px-4 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            </svg>
+            Añadir Visitante
+          </button>
+        </div>
 
-            {/* Búsqueda y lista de visitantes */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-gray-900">Visitantes</h3>
-                <div className="flex items-center gap-3">
-                  {/* Botón Añadir Visitante */}
-                  <button
-                    onClick={handleAddVisitor}
-                    disabled={!canAddVisitors() || actionLoading}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      canAddVisitors() && !actionLoading
-                        ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                        : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                    }`}
-                    title={!canAddVisitors() ? 'No se pueden añadir visitantes. El grupo debe estar activo.' : 'Añadir visitante al grupo'}
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                    </svg>
-                    Añadir Visitante
-                  </button>
-                  
-                  {/* Barra de búsqueda */}
-                  <div className="relative">
-                    <input
-                      type="text"
-                      placeholder="Buscar visitante..."
-                      value={searchTerm}
-                      onChange={handleSearch}
-                      className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent pr-10"
-                    />
-                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                      <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                      </svg>
+        {/* Título de Visitantes */}
+        <div className="mb-4">
+          <h2 className="text-lg font-medium text-[#b45f17]">Visitantes</h2>
+        </div>
+
+        {/* Lista de visitantes */}
+        <div className="space-y-4 mb-8">
+          {filteredVisitors.length > 0 ? (
+            filteredVisitors.map((visitor, index) => (
+              <div key={visitor.id || index} className="bg-white rounded-lg border border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  {/* Información del visitante - izquierda */}
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-lg text-gray-900 mb-1">
+                      {visitor.first_name || 'Miguel'} {visitor.last_name || 'Rodriguez'}
+                    </h3>
+                    <p className="text-sm text-gray-500 mb-2">
+                      Adulto • {visitor.age || '42'} años
+                    </p>
+                    <div className="text-sm text-gray-500">
+                      ID: {visitor.id || '2024-1001'}
                     </div>
                   </div>
+
+                  {/* Precio - centro */}
+                  <div className="text-center px-4">
+                    <div className="font-medium text-gray-900 text-lg">
+                      ${visitor.price || '240.00'} MXN
+                    </div>
+                  </div>
+
+                  {/* Botón eliminar - centro */}
+                  <div className="text-center px-4">
+                    <button
+                      onClick={() => handleDeleteVisitor(visitor.id)}
+                      className="bg-red-800 hover:bg-red-600 text-white px-6 py-2 rounded text-sm font-medium transition-colors"
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+
+                  {/* Código QR o placeholder - derecha */}
+                  <div className="flex-shrink-0">
+                    {visitor.qr_code ? (
+                      <div className="w-16 h-16 border-2 border-gray-900 flex items-center justify-center bg-white">
+                        <div className="w-12 h-12 grid grid-cols-8 gap-px">
+                          {[
+                            1,1,1,1,1,1,1,0,
+                            1,0,0,0,0,0,1,0,
+                            1,0,1,1,1,0,1,0,
+                            1,0,1,1,1,0,1,0,
+                            1,0,1,1,1,0,1,0,
+                            1,0,0,0,0,0,1,0,
+                            1,1,1,1,1,1,1,0,
+                            0,0,0,0,0,0,0,0
+                          ].map((cell, i) => (
+                            <div
+                              key={i}
+                              className={`w-1 h-1 ${cell ? 'bg-black' : 'bg-white'}`}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="w-16 h-16 border-2 border-dashed border-gray-300 flex flex-col items-center justify-center bg-gray-50 rounded">
+                        <svg className="w-6 h-6 text-gray-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                        </svg>
+                        <span className="text-xs text-gray-400">QR</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
-
-              {/* Lista de visitantes con tarjetas individuales */}
-              <div className="space-y-3">
-                {filteredVisitors.length > 0 ? (
-                  filteredVisitors.map((visitor, index) => (
-                    <VisitanteCard 
-                      key={visitor.id || index} 
-                      visitor={visitor} 
-                      onDelete={handleDeleteVisitor}
-                      canDelete={filteredVisitors.length > 1}
-                      loading={actionLoading}
-                    />
-                  ))
-                ) : (
-                  <div className="text-center py-8 text-gray-500">
-                    {searchTerm ? 'No se encontraron visitantes que coincidan con la búsqueda' : 'No hay visitantes registrados'}
-                  </div>
-                )}
-              </div>
+            ))
+          ) : (
+            <div className="text-center py-8 text-gray-500">
+              No hay visitantes registrados
             </div>
-          </div>
+          )}
         </div>
 
-        {/* Botones de acción fijos en la parte inferior */}
-        <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-4">
-          <div className="max-w-7xl mx-auto flex items-center justify-center gap-4">
-            {/* Botón Guardar cambios */}
-            <button
-              onClick={() => setShowEditModal(true)}
-              disabled={actionLoading}
-              className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors ${
-                !actionLoading
-                  ? 'bg-orange-600 hover:bg-orange-700 text-white'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-              }`}
-              title="Editar datos del grupo"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
-              Guardar cambios
-            </button>
+        {/* Botones de acción inferior */}
+        <div className="flex gap-4 mb-8">
+          <button
+            onClick={() => setShowEditModal(true)}
+            className="flex-1 bg-[#b45f17] hover:bg-[#9a4f14] text-white py-3 rounded-lg font-medium transition-colors"
+          >
+            Guardar cambios
+          </button>
+          <button
+            onClick={handleFinalizeGroup}
+            className="flex-1 bg-[#b45f17] hover:bg-[#9a4f14] text-white py-3 rounded-lg font-medium transition-colors"
+          >
+            Finalizar Grupo
+          </button>
+        </div>
 
-            {/* Botón Finalizar Grupo */}
-            <button
-              onClick={handleFinalizeGroup}
-              disabled={actionLoading}
-              className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors ${
-                !actionLoading
-                  ? 'bg-green-600 hover:bg-green-700 text-white'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-              }`}
-              title="Finalizar grupo y congelar comisión"
-            >
-              {actionLoading ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  Procesando...
-                </>
-              ) : (
-                <>
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  Finalizar Grupo
-                </>
-              )}
-            </button>
-          </div>
+        {/* Footer de confirmación */}
+        <div className="text-center text-xs text-gray-500 mb-8">
+          Al finalizar, se generarán los pases y se enviará la confirmación
         </div>
 
         {/* Modal de edición */}
@@ -496,10 +468,8 @@ export default function InformacionGrupo({ groupId }) {
             loading={actionLoading}
           />
         )}
-
-        {/* Espacio adicional para los botones fijos */}
-        <div className="h-20"></div>
       </div>
+      <Footer />
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 export default function AsociadoDashboard() {
     const router = useRouter();
@@ -348,7 +349,7 @@ export default function AsociadoDashboard() {
                                         </td>
                                         <td className="p-3">
                                             {pago.estado === "Pagado" ? (
-                                                <span className="inline-block bg-green-50 text-green-700 px-3 py-1 rounded-full font-semibold text-sm">
+                                                <span className="inline-block bg-[#b45f17]/10 text-[#b45f17] px-3 py-1 rounded-full font-semibold text-sm">
                                                     {pago.estado}
                                                 </span>
                                             ) : (
@@ -381,6 +382,7 @@ export default function AsociadoDashboard() {
                     </CardContent>
                 </Card>
             </div>
+            <Footer />
         </div>
     );
 }

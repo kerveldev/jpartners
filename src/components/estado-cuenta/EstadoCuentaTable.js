@@ -7,7 +7,7 @@ export default function EstadoCuentaTable({ data = [], loading = false }) {
     const getStatusDisplay = (status) => {
         switch (status) {
             case "paid":
-                return { text: "Pagado", color: "text-green-600" };
+                return { text: "Pagado", color: "text-[#b45f17]" };
             case "pending":
                 return { text: "Pendiente", color: "text-yellow-700" };
             case "overdue":

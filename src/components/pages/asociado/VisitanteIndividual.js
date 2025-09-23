@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 export default function VisitanteIndividual() {
     const router = useRouter();
@@ -192,7 +193,7 @@ export default function VisitanteIndividual() {
             <div className="min-h-screen py-12 px-4 md:px-10 flex justify-center">
                 <Card className="w-full max-w-6xl bg-white/95 border border-[#e4d1b0] shadow-2xl rounded-3xl transition-transform hover:scale-[1.01] duration-200">
                     <CardContent className="p-6 md:p-12">
-                        <h1 className="text-3xl md:text-3xl font-bold text-[#B7804F] mb-2" style={{ fontFamily: 'Roboto Serif, serif', fontWeight: 'medium' }}>
+                        <h1 className="text-3xl md:text-3xl font-bold text-[#b45f17] mb-2" style={{ fontFamily: 'Roboto Serif, serif', fontWeight: 'medium' }}>
                             ¡Grupo Creado Exitosamente!
                         </h1>
                         <p className="text-sm text-gray-500 mb-6" style={{ fontFamily: 'Encode Sans, sans-serif', fontWeight: 'regular' }}>
@@ -200,52 +201,52 @@ export default function VisitanteIndividual() {
                         </p>
 
                         <div className="bg-green-50 border border-green-200 rounded-lg p-6 mb-6">
-                            <h2 className="text-lg font-semibold text-[#B7804F] mb-4" style={{ fontFamily: 'Encode Sans, sans-serif', fontWeight: 'semibold' }}>
+                            <h2 className="text-lg font-semibold text-[#b45f17] mb-4" style={{ fontFamily: 'Encode Sans, sans-serif', fontWeight: 'semibold' }}>
                                 Resumen del Grupo
                             </h2>
                             
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <p className="text-sm font-semibold text-[#B7804F]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>ID del Grupo:</p>
-                                    <p className="text-lg font-bold text-[#B7804F]">{successData.id}</p>
+                                    <p className="text-sm font-semibold text-[#b45f17]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>ID del Grupo:</p>
+                                    <p className="text-lg font-bold text-[#b45f17]">{successData.id}</p>
                                 </div>
                                 <div>
-                                    <p className="text-sm font-semibold text-[#B7804F]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Nombre:</p>
-                                    <p className="text-lg font-bold text-[#B7804F]">{successData.group_name}</p>
+                                    <p className="text-sm font-semibold text-[#b45f17]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Nombre:</p>
+                                    <p className="text-lg font-bold text-[#b45f17]">{successData.group_name}</p>
                                 </div>
                                 <div>
-                                    <p className="text-sm font-semibold text-[#B7804F]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Fecha de Visita:</p>
-                                    <p className="text-lg font-bold text-[#B7804F]">{successData.visit_date}</p>
+                                    <p className="text-sm font-semibold text-[#b45f17]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Fecha de Visita:</p>
+                                    <p className="text-lg font-bold text-[#b45f17]">{successData.visit_date}</p>
                                 </div>
                                 <div>
-                                    <p className="text-sm font-semibold text-[#B7804F]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Banda:</p>
-                                    <p className="text-lg font-bold text-[#B7804F]">{successData.band}</p>
+                                    <p className="text-sm font-semibold text-[#b45f17]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Banda:</p>
+                                    <p className="text-lg font-bold text-[#b45f17]">{successData.band}</p>
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                                 <div className="bg-white rounded p-4 border">
-                                    <p className="text-sm font-semibold text-[#B7804F]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Visitantes</p>
-                                    <p className="text-2xl font-bold text-[#B7804F]">{successData.visitors_count}</p>
+                                    <p className="text-sm font-semibold text-[#b45f17]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Visitantes</p>
+                                    <p className="text-2xl font-bold text-[#b45f17]">{successData.visitors_count}</p>
                                 </div>
                                 <div className="bg-white rounded p-4 border">
-                                    <p className="text-sm font-semibold text-[#B7804F]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Precio Total</p>
-                                    <p className="text-2xl font-bold text-[#B7804F]">${successData.total_price}</p>
+                                    <p className="text-sm font-semibold text-[#b45f17]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Precio Total</p>
+                                    <p className="text-2xl font-bold text-[#b45f17]">${successData.total_price}</p>
                                 </div>
                                 <div className="bg-white rounded p-4 border">
-                                    <p className="text-sm font-semibold text-[#B7804F]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Comisión Total</p>
-                                    <p className="text-2xl font-bold text-[#B7804F]">${successData.commission_total}</p>
+                                    <p className="text-sm font-semibold text-[#b45f17]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Comisión Total</p>
+                                    <p className="text-2xl font-bold text-[#b45f17]">${successData.commission_total}</p>
                                 </div>
                             </div>
 
                             <div>
-                                <h3 className="text-lg font-semibold text-[#B7804F] mb-3" style={{ fontFamily: 'Encode Sans, sans-serif', fontWeight: 'semibold' }}>
+                                <h3 className="text-lg font-semibold text-[#b45f17] mb-3" style={{ fontFamily: 'Encode Sans, sans-serif', fontWeight: 'semibold' }}>
                                     Visitantes Registrados
                                 </h3>
                                 <div className="space-y-2">
                                     {successData.visitors.map((visitor, index) => (
                                         <div key={visitor.id} className="bg-white rounded p-3 border flex justify-between items-center">
-                                            <span className="font-medium text-[#B7804F]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>
+                                            <span className="font-medium text-[#b45f17]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>
                                                 {visitor.name}
                                             </span>
                                             <div className="text-right">
@@ -261,7 +262,7 @@ export default function VisitanteIndividual() {
                         <div className="flex flex-col sm:flex-row gap-4">
                             <Button
                                 onClick={() => router.push('/asociado')}
-                                className="flex-1 bg-[#B7804F] text-white hover:bg-[#9A6D42]"
+                                className="flex-1 bg-[#b45f17] text-white hover:bg-[#8a4912]"
                                 style={{ fontFamily: 'Encode Sans, sans-serif', fontWeight: 'semibold' }}
                             >
                                 Volver al Dashboard
@@ -272,7 +273,7 @@ export default function VisitanteIndividual() {
                                     router.push('/asociado/crear');
                                 }}
                                 variant="outline"
-                                className="flex-1 border-[#B7804F] text-[#B7804F] hover:bg-[#B7804F] hover:text-white"
+                                className="flex-1 border-[#b45f17] text-[#b45f17] hover:bg-[#b45f17] hover:text-white"
                                 style={{ fontFamily: 'Encode Sans, sans-serif', fontWeight: 'semibold' }}
                             >
                                 Crear Otro Grupo
@@ -287,7 +288,7 @@ export default function VisitanteIndividual() {
     if (!groupData) {
         return (
             <div className="min-h-screen flex items-center justify-center">
-                <p className="text-[#B7804F]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Cargando...</p>
+                <p className="text-[#b45f17]" style={{ fontFamily: 'Encode Sans, sans-serif' }}>Cargando...</p>
             </div>
         );
     }
@@ -299,7 +300,7 @@ export default function VisitanteIndividual() {
             <div className="max-w-2xl mx-auto p-4">
                 <Card className="bg-white shadow-lg rounded-lg">
                     <CardContent className="p-8">
-                        <h1 className="text-2xl font-medium text-[#B7804F] mb-2" style={{ fontFamily: 'Roboto Serif, serif' }}>
+                        <h1 className="text-2xl font-medium text-[#b45f17] mb-2" style={{ fontFamily: 'Roboto Serif, serif' }}>
                             {isAddingToExistingGroup ? 'Añadir Visitante al Grupo' : 'Añadir Visitante Individual'}
                         </h1>
                         <p className="text-gray-500 mb-8" style={{ fontFamily: 'Encode Sans, sans-serif' }}>
@@ -318,7 +319,7 @@ export default function VisitanteIndividual() {
                                     type="text"
                                     value={visitors[0]?.name || ''}
                                     onChange={(e) => handleVisitorChange(0, 'name', e.target.value)}
-                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-[#B7804F] bg-gray-50"
+                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-[#b45f17] bg-gray-50"
                                     placeholder="Ingrese nombre(s)"
                                     required
                                 />
@@ -332,7 +333,7 @@ export default function VisitanteIndividual() {
                                     type="text"
                                     value={visitors[0]?.lastname || ''}
                                     onChange={(e) => handleVisitorChange(0, 'lastname', e.target.value)}
-                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-[#B7804F] bg-gray-50"
+                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-[#b45f17] bg-gray-50"
                                     placeholder="Ingrese apellido(s)"
                                     required
                                 />
@@ -346,7 +347,7 @@ export default function VisitanteIndividual() {
                                     type="date"
                                     value={visitors[0]?.birthdate || ''}
                                     onChange={(e) => handleVisitorChange(0, 'birthdate', e.target.value)}
-                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-[#B7804F] bg-gray-50"
+                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-[#b45f17] bg-gray-50"
                                     placeholder="día/mes/año"
                                     required
                                 />
@@ -360,7 +361,7 @@ export default function VisitanteIndividual() {
                                     type="tel"
                                     value={visitors[0]?.phone || ''}
                                     onChange={(e) => handleVisitorChange(0, 'phone', e.target.value)}
-                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-[#B7804F] bg-gray-50"
+                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-[#b45f17] bg-gray-50"
                                     placeholder="Ingrese número de teléfono"
                                 />
                             </div>
@@ -373,7 +374,7 @@ export default function VisitanteIndividual() {
                                     type="email"
                                     value={visitors[0]?.email || ''}
                                     onChange={(e) => handleVisitorChange(0, 'email', e.target.value)}
-                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-[#B7804F] bg-gray-50"
+                                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-[#b45f17] bg-gray-50"
                                     placeholder="Ingrese correo electrónico"
                                     required
                                 />
@@ -383,7 +384,7 @@ export default function VisitanteIndividual() {
                                 <Button
                                     type="submit"
                                     disabled={loading}
-                                    className="w-full bg-[#B7804F] text-white hover:bg-[#9A6D42] py-4 rounded-lg font-medium text-lg"
+                                    className="w-full bg-[#b45f17] text-white hover:bg-[#8a4912] py-4 rounded-lg font-medium text-lg"
                                     style={{ fontFamily: 'Encode Sans, sans-serif' }}
                                 >
                                     {loading ? 'Guardando...' : (isAddingToExistingGroup ? 'Añadir al grupo' : 'Guardar visitante')}
@@ -404,7 +405,7 @@ export default function VisitanteIndividual() {
                                             router.push('/asociado');
                                         }
                                     }}
-                                    className="text-[#B7804F] text-sm" 
+                                    className="text-[#b45f17] text-sm" 
                                     style={{ fontFamily: 'Encode Sans, sans-serif' }}
                                 >
                                     {isAddingToExistingGroup ? 'Volver al grupo' : 'Volver'}
@@ -416,7 +417,7 @@ export default function VisitanteIndividual() {
                                             // Mostrar resumen del grupo
                                             console.log('Ver resumen del grupo');
                                         }}
-                                        className="text-[#B7804F] text-sm flex items-center gap-1" 
+                                        className="text-[#b45f17] text-sm flex items-center gap-1" 
                                         style={{ fontFamily: 'Encode Sans, sans-serif' }}
                                     >
                                         Ver resumen del grupo →
@@ -428,31 +429,7 @@ export default function VisitanteIndividual() {
                 </Card>
             </div>
 
-            {/* Bottom Navigation */}
-            <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-2">
-                <div className="flex justify-around items-center max-w-md mx-auto">
-                    <button className="flex flex-col items-center gap-1 text-gray-400">
-                        <div className="w-6 h-6 bg-gray-300 rounded"></div>
-                        <span className="text-xs">Inicio</span>
-                    </button>
-                    <button className="flex flex-col items-center gap-1 text-gray-400">
-                        <div className="w-6 h-6 bg-gray-300 rounded"></div>
-                        <span className="text-xs">Grupos</span>
-                    </button>
-                    <button className="flex flex-col items-center gap-1 text-[#B7804F]">
-                        <div className="w-6 h-6 bg-[#B7804F] rounded"></div>
-                        <span className="text-xs">Crear</span>
-                    </button>
-                    <button className="flex flex-col items-center gap-1 text-gray-400">
-                        <div className="w-6 h-6 bg-gray-300 rounded"></div>
-                        <span className="text-xs">Pagos</span>
-                    </button>
-                    <button className="flex flex-col items-center gap-1 text-gray-400">
-                        <div className="w-6 h-6 bg-gray-300 rounded"></div>
-                        <span className="text-xs">Perfil</span>
-                    </button>
-                </div>
-            </div>
+            <Footer />
         </div>
     );
 }

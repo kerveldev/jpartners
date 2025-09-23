@@ -12,7 +12,7 @@ export default function Resumen({ summary = {} }) {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full md:w-auto">
                     <div className="bg-white rounded-lg p-4 shadow-sm border border-[#ffefe0]">
                         <span className="block text-xs text-gray-500">Total pagado</span>
-                        <span className="block text-2xl font-bold text-green-600">
+                        <span className="block text-2xl font-bold text-[#b45f17]">
                             ${total_paid.toLocaleString("es-MX", { minimumFractionDigits: 2 })}
                         </span>
                     </div>
