@@ -1,6 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import Header from "@/components/Header";
 
 export default function ListaVisitantes() {
     const visitantes = [
@@ -12,8 +11,7 @@ export default function ListaVisitantes() {
     ];
 
     return (
-        <div className="min-h-screen bg-gray-50">
-            <Header />
+        <div>
             <div className="py-12 px-4 md:px-10 flex justify-center">
                 <Card className="w-full max-w-6xl bg-white/95 border border-[#e4d1b0] shadow-2xl rounded-3xl transition-transform hover:scale-[1.01] duration-200">
                     <CardContent className="p-6 md:p-12">

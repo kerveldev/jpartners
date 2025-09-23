@@ -3,8 +3,6 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 
 export default function CrearGrupo() {
     const router = useRouter();
@@ -127,8 +125,7 @@ export default function CrearGrupo() {
     }
 
     return (
-         <div className="min-h-screen bg-gray-50 p-4">
-            <Header />
+         <div className="p-4">
 
             <div className="max-w-2xl mx-auto">
                 <Card className="bg-white shadow-lg rounded-lg">
@@ -250,7 +247,6 @@ export default function CrearGrupo() {
                 </Card>
             </div>
 
-            <Footer />
         </div>
     );
 }

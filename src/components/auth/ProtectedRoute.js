@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
+import AppLayout from "@/components/layout/AppLayout";
 
 export default function ProtectedRoute({ children }) {
   const { isAuthenticated, loading } = useAuth();
@@ -29,5 +30,9 @@ export default function ProtectedRoute({ children }) {
     return null;
   }
 
-  return children;
+  return (
+    <AppLayout>
+      {children}
+    </AppLayout>
+  );
 }

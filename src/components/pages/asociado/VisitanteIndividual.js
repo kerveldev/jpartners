@@ -3,8 +3,6 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 
 export default function VisitanteIndividual() {
     const router = useRouter();
@@ -294,8 +292,7 @@ export default function VisitanteIndividual() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50">
-            <Header />
+        <div>
 
             <div className="max-w-2xl mx-auto p-4">
                 <Card className="bg-white shadow-lg rounded-lg">
@@ -429,7 +426,6 @@ export default function VisitanteIndividual() {
                 </Card>
             </div>
 
-            <Footer />
         </div>
     );
 }

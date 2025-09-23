@@ -2,8 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import VisitanteCard from '@/components/mis-grupos/VisitanteCard';
 import EditarGrupoModal from '@/components/mis-grupos/EditarGrupoModal';
 
@@ -242,8 +240,7 @@ export default function InformacionGrupo({ groupId }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50">
-        <Header />
+      <div>
         <div className="flex justify-center items-center py-12">
           <div className="text-gray-500">Cargando información del grupo...</div>
         </div>
@@ -253,8 +250,7 @@ export default function InformacionGrupo({ groupId }) {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50">
-        <Header />
+      <div>
         <div className="max-w-4xl mx-auto px-6 py-8">
           <div className="bg-red-50 border border-red-200 rounded-md p-4">
             <div className="text-red-800">Error: {error}</div>
@@ -266,8 +262,7 @@ export default function InformacionGrupo({ groupId }) {
 
   if (!grupo) {
     return (
-      <div className="min-h-screen bg-gray-50">
-        <Header />
+      <div>
         <div className="max-w-4xl mx-auto px-6 py-8">
           <div className="text-center py-12 text-gray-500">
             No se encontró información del grupo
@@ -285,8 +280,7 @@ export default function InformacionGrupo({ groupId }) {
   ) || [];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Header />
+    <div>
 
       <div className="max-w-4xl mx-auto px-6 py-8">
         {/* Header de la página */}
@@ -469,7 +463,6 @@ export default function InformacionGrupo({ groupId }) {
           />
         )}
       </div>
-      <Footer />
     </div>
   );
 }

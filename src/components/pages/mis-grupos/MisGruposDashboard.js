@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import SearchBar from '@/components/mis-grupos/SearchBar';
 import GrupoCard from '@/components/mis-grupos/GrupoCard';
 import Pagination from '@/components/mis-grupos/Pagination';
@@ -68,8 +66,7 @@ export default function MisGruposDashboard() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Header />
+    <div>
 
       <div className="max-w-4xl mx-auto px-6 py-8">
         {/* Header de la página con buscador */}
@@ -152,7 +149,6 @@ export default function MisGruposDashboard() {
           </div>
         </div>
       </div>
-      <Footer />
     </div>
   );
 }
