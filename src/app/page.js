@@ -1,5 +1,10 @@
 import AsociadoDashboard from "@/components/pages/asociado/Dashboard";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
 
 export default function Page() {
-  return <AsociadoDashboard />;
+  return (
+    <ProtectedRoute>
+      <AsociadoDashboard />
+    </ProtectedRoute>
+  );
 }

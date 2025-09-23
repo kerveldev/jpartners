@@ -1,9 +1,11 @@
 "use client";
 
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function Header() {
     const router = useRouter();
+    const { user, logout } = useAuth();
 
     const handleNavigation = (path) => {
         router.push(path);
@@ -31,15 +33,25 @@ export default function Header() {
                 >
                     Mis Grupos
                 </button>
-                <button 
+                <button
                     onClick={() => handleNavigation('/perfil')}
                     className="text-gray-600 hover:text-gray-800 transition-colors"
                 >
                     Perfil
                 </button>
-                <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 bg-gray-300 rounded-full"></div>
-                    <span className="text-sm text-gray-600">Carlos M.</span>
+                <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 bg-gray-300 rounded-full"></div>
+                        <span className="text-sm text-gray-600">
+                            {user?.name || user?.email || 'Usuario'}
+                        </span>
+                    </div>
+                    <button
+                        onClick={logout}
+                        className="text-red-600 hover:text-red-800 transition-colors text-sm"
+                    >
+                        Cerrar Sesión
+                    </button>
                 </div>
             </div>
         </div>
