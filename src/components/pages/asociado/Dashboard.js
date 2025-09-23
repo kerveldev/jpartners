@@ -64,6 +64,10 @@ export default function AsociadoDashboard() {
         fetchGroupsData(page);
     };
 
+    const handleGroupClick = (groupId) => {
+        router.push(`/asociado/grupo/${groupId}`);
+    };
+
     const formatDate = (dateString) => {
         const date = new Date(dateString);
         return date.toLocaleDateString("es-ES", {
@@ -167,7 +171,8 @@ export default function AsociadoDashboard() {
                                 groupsData.map((grupo) => (
                                     <Card
                                         key={grupo.id}
-                                        className="border border-[#ffe0b2] bg-white/90 rounded-xl shadow group hover:shadow-lg transition"
+                                        className="border border-[#ffe0b2] bg-white/90 rounded-xl shadow group hover:shadow-lg transition cursor-pointer"
+                                        onClick={() => handleGroupClick(grupo.id)}
                                     >
                                         <CardContent className="p-5 flex flex-col md:flex-row justify-between items-start md:items-center">
                                             <div>
