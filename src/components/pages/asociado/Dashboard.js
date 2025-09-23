@@ -186,14 +186,13 @@ export default function AsociadoDashboard() {
                                                     <span className="font-medium">
                                                         Comisión: {formatCurrency(grupo.commission_total)}
                                                     </span>
-                                                    <span className="font-medium">ID: {grupo.id}</span>
                                                 </div>
                                                 <div className="ml-auto md:ml-4">
                                                     <Badge
-                                                        className={`text-sm font-semibold ${
+                                                        className={`px-3 py-1 text-xs font-semibold rounded-full ${
                                                             grupo.status === 'active'
-                                                                ? 'bg-green-100 text-green-800'
-                                                                : 'bg-gray-100 text-gray-800'
+                                                                ? 'bg-green-600 text-white'
+                                                                : 'bg-gray-600 text-white'
                                                         }`}
                                                     >
                                                         {grupo.status === 'active' ? 'Activo' : grupo.status}
