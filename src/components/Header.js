@@ -12,7 +12,8 @@ export default function Header() {
     };
 
     return (
-        <div className="flex items-center justify-between mb-6 px-4 py-3 bg-white shadow-sm">
+        <div className="bg-white shadow-sm mb-6">
+            <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
             <div
                 className="cursor-pointer hover:opacity-80 transition-opacity"
                 onClick={() => handleNavigation('/')}
@@ -41,6 +42,7 @@ export default function Header() {
                     Cerrar Sesión
                 </button>
             </div>
+        </div>
         </div>
     );
 }

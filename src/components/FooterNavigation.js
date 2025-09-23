@@ -55,7 +55,7 @@ export default function FooterNavigation() {
 
     return (
         <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50">
-            <div className="flex items-center justify-around py-1">
+            <div className="max-w-6xl mx-auto flex items-center justify-around py-1">
                 {menuItems.map((item) => (
                     <button
                         key={item.path}

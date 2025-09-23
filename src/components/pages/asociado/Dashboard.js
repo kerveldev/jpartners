@@ -81,19 +81,20 @@ export default function AsociadoDashboard() {
     };
     return (
         <div className="flex items-center justify-center">
-            <Card className="w-full max-w-6xl bg-white/95 border border-[#e4d1b0] shadow-2xl rounded-3xl transition-transform hover:scale-[1.01] hover:shadow-gold/60 duration-200">
+            <Card className="w-full max-w-6xl bg-white border border-gray-200 shadow-lg rounded-lg">
                     <CardContent className="p-6 md:p-12">
                     {/* Encabezado principal */}
                     <header className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
                         <div>
-                            <h1 className="text-3xl md:text-4xl font-bold text-[#62380e] tracking-tight">
+                            <h1 className="text-2xl md:text-3xl font-semibold" style={{color: '#B7804F'}}>
                                 Mi Panel de Asociado
                             </h1>
                             <p className="text-sm text-gray-500 mt-1">Resumen rápido de tus grupos y pagos</p>
                         </div>
                         <Button
                             onClick={() => router.push('/asociado/crear')}
-                            className="bg-[#8c4a11] text-white shadow-md text-base px-6 py-2 rounded-xl hover:bg-[#a9641e]"
+                            className="text-white text-base px-6 py-2 rounded-md"
+                            style={{backgroundColor: '#B7804F'}}
                         >
                             Crear nuevo grupo
                         </Button>
@@ -101,40 +102,40 @@ export default function AsociadoDashboard() {
 
                     {/* Resumen superior */}
                     <section className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
-                        <Card className="border-0 bg-[#fff9f3] shadow-md rounded-2xl">
+                        <Card className="border border-gray-200 bg-gray-50 shadow-sm rounded-md">
                             <CardContent className="p-5">
-                                <p className="text-sm text-[#62380e]">Grupos creados</p>
-                                <p className="text-3xl font-extrabold text-[#62380e]">
+                                <p className="text-sm font-medium" style={{color: '#B7804F'}}>Grupos creados</p>
+                                <p className="text-2xl font-bold" style={{color: '#B7804F'}}>
                                     {loading ? "..." : summary.totalGroups}
                                 </p>
-                                <p className="text-xs text-gray-400">Grupos activos actualmente</p>
+                                <p className="text-xs text-gray-600">Grupos activos actualmente</p>
                             </CardContent>
                         </Card>
-                        <Card className="border-0 bg-[#fff9f3] shadow-md rounded-2xl">
+                        <Card className="border border-gray-200 bg-gray-50 shadow-sm rounded-md">
                             <CardContent className="p-5">
-                                <p className="text-sm text-[#62380e]">Visitantes registrados</p>
-                                <p className="text-3xl font-extrabold text-[#62380e]">
+                                <p className="text-sm font-medium" style={{color: '#B7804F'}}>Visitantes registrados</p>
+                                <p className="text-2xl font-bold" style={{color: '#B7804F'}}>
                                     {loading ? "..." : summary.totalVisitors}
                                 </p>
-                                <p className="text-xs text-gray-400">Total en todos los grupos</p>
+                                <p className="text-xs text-gray-600">Total en todos los grupos</p>
                             </CardContent>
                         </Card>
-                        <Card className="border-0 bg-[#fff9f3] shadow-md rounded-2xl">
+                        <Card className="border border-gray-200 bg-gray-50 shadow-sm rounded-md">
                             <CardContent className="p-5">
-                                <p className="text-sm text-[#62380e]">Comisión acumulada</p>
-                                <p className="text-3xl font-extrabold text-[#62380e]">
+                                <p className="text-sm font-medium" style={{color: '#B7804F'}}>Comisión acumulada</p>
+                                <p className="text-2xl font-bold" style={{color: '#B7804F'}}>
                                     {loading ? "..." : formatCurrency(summary.totalCommission)}
                                 </p>
-                                <p className="text-xs text-gray-400">Desde enero 2023</p>
+                                <p className="text-xs text-gray-600">Desde enero 2023</p>
                             </CardContent>
                         </Card>
-                        <Card className="border-0 bg-[#fff9f3] shadow-md rounded-2xl">
+                        <Card className="border border-gray-200 bg-gray-50 shadow-sm rounded-md">
                             <CardContent className="p-5">
-                                <p className="text-sm text-[#62380e]">Pagos pendientes</p>
-                                <p className="text-3xl font-extrabold text-[#62380e]">
+                                <p className="text-sm font-medium" style={{color: '#B7804F'}}>Pagos pendientes</p>
+                                <p className="text-2xl font-bold" style={{color: '#B7804F'}}>
                                     {loading ? "..." : formatCurrency(summary.pendingPayments)}
                                 </p>
-                                <p className="text-xs text-gray-400">Por recibir este mes</p>
+                                <p className="text-xs text-gray-600">Por recibir este mes</p>
                             </CardContent>
                         </Card>
                     </section>
